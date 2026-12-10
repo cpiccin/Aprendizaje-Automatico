@@ -1,19 +1,6 @@
 # Aprendizaje Automático: resumen para el final
 
-Resumen armado con el material del Drive de la materia (documentos del Prof. Merlino) y tus apuntes de clase. Está ordenado según el formato del final que contó tu compañero:
-
-| Pregunta | Tipo | Dónde está en este resumen |
-|---|---|---|
-| 1 y 3 | Multiple choice (bien suma 2, mal resta 1) | Todo el documento, en especial la sección 6 |
-| 2 | Validar un prompt de un modelo generativo | Sección 2 |
-| 4 | Ciclo de vida de ML: secuencia de pasos o un paso puntual | Sección 1 |
-| 5 | Caso de estudio: hoja de ruta | Sección 3 (usa 1, 4 y 5) |
-
-Las imágenes están en la carpeta `img/`, al lado de este archivo. Las dos imágenes de tus apuntes (costos y modelo de madurez) siguen enlazadas a tu repositorio de GitHub.
-
----
-
-## 1. Ciclo de vida de Machine Learning (pregunta 4)
+## 1. Ciclo de vida de Machine Learning
 
 El ciclo de vida de ML es un marco metodológico estructurado, iterativo y recursivo que guía el desarrollo y despliegue de modelos de ML. No es lineal: lo que se descubre en una etapa suele obligar a volver a etapas anteriores. La estructura de 11 pasos de la materia combina la simplicidad de **OSEMN** (Obtener, Depurar, Explorar, Modelar, Interpretar) con la exhaustividad de **CRISP-DM** (centrado en la comprensión del negocio y la preparación de datos), y agrega lo que distingue un prototipo de una solución de producción: explicabilidad, detección de sesgos y MLOps.
 
@@ -82,7 +69,7 @@ El **analista de ML** analiza el problema y estudia la viabilidad. El **ingenier
 
 ---
 
-## 2. Validar un prompt y la salida de un modelo generativo (pregunta 2)
+## 2. Validar un prompt y la salida de un modelo generativo 
 
 ### Qué es un prompt
 
@@ -127,7 +114,7 @@ El prompt es un **vector de sesgo**: un prompt mal formulado puede amplificar es
 
 Del material sobre LLMs y riesgos: un LLM genera texto prediciendo el próximo token, por lo que puede producir **alucinaciones** (contenido plausible pero falso o sin fundamento). Para validar la respuesta conviene revisar si es correcta y verificable en otras fuentes, si cumple lo pedido (formato, audiencia, alcance), si muestra sesgo o falta de neutralidad, si expone datos privados y si su uso necesita supervisión humana (el AI RMF trata a la IA como apoyo y no como sustituto del juicio humano en contextos de alto riesgo). Las siete características de IA confiable del AI RMF (sección 4.3) sirven como lista de chequeo.
 
-### Plantilla para responder la pregunta 2
+### Plantilla para responder nuestro punto de vista sobre un prompt
 
 1. ¿El prompt tiene rol, objetivo y contexto? ¿Qué falta?
 2. ¿Es claro y específico o ambiguo?
@@ -140,7 +127,7 @@ Del material sobre LLMs y riesgos: un LLM genera texto prediciendo el próximo t
 
 ---
 
-## 3. Caso de estudio: hoja de ruta (pregunta 5)
+## 3. Caso de estudio: hoja de ruta
 
 Una hoja de ruta para un caso se arma recorriendo los 11 pasos del ciclo de vida y sumando presupuesto, riesgos y operación. Esta es la secuencia sugerida a partir del material:
 
@@ -164,7 +151,7 @@ Una hoja de ruta para un caso se arma recorriendo los 11 pasos del ciclo de vida
 
 **j. Costos en operación.** Right-sizing, particionamiento de GPU, compresión de modelos, prompts más cortos y control de bucles infinitos (sección 3.1).
 
-### 3.1. Presupuestación y costos (tus apuntes)
+### 3.1. Presupuestación y costos
 
 La **presupuestación** estima los recursos del proyecto: equipo, hardware, tiempo de desarrollo, almacenamiento y procesamiento. En el modelo de Merlino, el presupuesto inicial es una estimación y no un valor definitivo: puede cambiar por imprevistos o cambios de alcance. Si es muy alto el cliente lo rechaza; si es muy bajo genera pérdidas. Se justifica con el alcance, el tiempo, los algoritmos y tecnologías previstos, el equipo y las fechas tentativas. Es uno de los aspectos más difíciles de la ciencia de datos.
 
@@ -186,7 +173,7 @@ La nube conviene para cargas intermitentes o experimentales (I+D); la infraestru
 
 **Optimización del uso de recursos**: right-sizing (ajustar el tamaño de las instancias a la carga real), particionamiento de GPU con NVIDIA MIG, optimización y compresión del modelo, refinamiento de prompts (menos tokens) y control de bucles infinitos.
 
-### 3.2. Modelo de madurez de IA (tus apuntes)
+### 3.2. Modelo de madurez de IA
 
 ![Modelo de madurez de IA](https://github.com/user-attachments/assets/2697bc10-0397-4a69-b413-67ffad5f6be2)
 
@@ -303,12 +290,6 @@ Plataformas vistas: **n8n** (automatización de flujos, open source, con reinten
 ![DS-Agent: etapas de desarrollo y despliegue](img/ds-agent.png)
 
 **Etapa de desarrollo**: Retrieve → RankRevise (reordenar casos según la retroalimentación) → Reuse (un Planner arma el plan del experimento) → Execute (Programmer escribe el código, Debugger lo corrige, Logger resume resultados) → Retain, con un bucle de revisión. **Etapa de despliegue**: recupera soluciones similares del banco y las adapta (Adapt) sin el bucle completo, lo que reduce el costo más de 90% (de USD 1,60 a USD 0,135 por ejecución). La idea central es que la arquitectura del agente (reusar experiencia) pesa tanto como el tamaño del LLM.
-
----
-
-## 5. Notebooks del Drive (para tener presente)
-
-*AutoML - Intro & PyCaret*: introducción a AutoML con PyCaret (las imágenes de ciclo de vida y ecosistema de AutoML vienen de esa carpeta). *Machine Learning Lifecycle Development*: experiment tracking con PyCaret, MLflow, DVC y DagsHub sobre un dataset de churn de telecomunicaciones: configurar, comparar modelos, elegir el mejor, guardar y cargar el pipeline.
 
 ---
 
