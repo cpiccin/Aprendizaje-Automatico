@@ -61,9 +61,7 @@ La base de las métricas de clasificación es la **matriz de confusión** (VP, V
 
 ![MLOps: ML, DEV y OPS](img/mlops.png)
 
-En la notebook *Machine Learning Lifecycle Development* del Drive, el **experiment tracking** consiste en guardar por cada experimento los modelos, parámetros y métricas, con PyCaret registrando en MLflow (`log_experiment = True`) y DVC versionando los datos.
-
-### Roles en el ciclo de vida (tus apuntes)
+### Roles en el ciclo de vida
 
 El **analista de ML** analiza el problema y estudia la viabilidad. El **ingeniero de datos** diseña, construye y mantiene el almacenamiento y procesamiento de datos. El **científico de datos** explora los datos, desarrolla modelos y evalúa resultados. El **ingeniero de MLOps** automatiza y mantiene entrenamiento, despliegue, monitoreo y actualización de modelos.
 
